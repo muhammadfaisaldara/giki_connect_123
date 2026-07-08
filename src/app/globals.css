@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #16233d;
+  background-image:
+    linear-gradient(rgba(239, 231, 214, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(239, 231, 214, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+::selection {
+  background-color: #c98a3b;
+  color: #16233d;
+}
+
+*:focus-visible {
+  outline: 2px solid #c98a3b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Signature element: the logbook rubber stamp ---------- */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 0.15rem 0.55rem;
+  font-family: var(--font-plex-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  opacity: 0.92;
+}
+
+.stamp-approved {
+  color: #2e6c65;
+  box-shadow: 0 0 0 1px rgba(46, 108, 101, 0.15) inset;
+}
+
+.stamp-pending {
+  color: #a66e28;
+}
+
+.stamp-rejected {
+  color: #b4482e;
+}
+
+/* ---------- Logbook page tab (used in section nav) ---------- */
+.tab-cut {
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+}
+
+/* ---------- Torn / stitched top edge for diary entries ---------- */
+.stitched-top {
+  position: relative;
+}
+.stitched-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  right: 1rem;
+  height: 1px;
+  background-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent 4px,
+    rgba(22, 35, 61, 0.35) 4px,
+    rgba(22, 35, 61, 0.35) 8px
+  );
+  background-size: 8px 1px;
+}
